@@ -32,13 +32,11 @@
     body { font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif; color: #1A1A1A; background-color: #F4F4F4; -webkit-font-smoothing: antialiased; }
     .blog-prose p { font-size: 13.5px; line-height: 1.9; letter-spacing: 0.02em; margin-bottom: 1.35rem; color: #222222; word-break: break-word; }
     @media (min-width: 640px) { .blog-prose p { font-size: 14.5px; line-height: 1.95; } }
-    .portrait-float { float: left; width: 42%; max-width: 190px; margin-right: 1.15rem; margin-bottom: 0.65rem; margin-top: 0.25rem; }
-    @media (min-width: 640px) { .portrait-float { width: 210px; max-width: 210px; margin-right: 1.5rem; margin-bottom: 0.85rem; } }
+    .portrait-wide { width: 100%; margin-bottom: 1.5rem; }
     .collegiate-rule { border: 0; height: 2px; background-color: #111111; }
     .relay-table th, .relay-table td { border: 1px solid #E5E7EB; padding: 0.75rem 0.5rem; font-size: 12.5px; line-height: 1.45; }
     @media (min-width: 640px) { .relay-table th, .relay-table td { padding: 0.85rem 0.75rem; font-size: 13.5px; } }
     .relay-table th { background-color: #FAFAFA; font-weight: 700; color: #111111; text-align: center; }
-    .clearfix::after { content: ""; display: table; clear: both; }
     .view-fade { animation: fadeIn 0.22s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   </style>
@@ -128,7 +126,7 @@
     <section id="index-view" class="view-fade">
       <hr class="collegiate-rule mb-5" />
       <div class="flex items-center gap-3 mb-3">
-        <time datetime="2026-11-25" class="text-sm sm:text-base font-medium text-zinc-800 tracking-wide">2026.11.25</time>
+        <time datetime="2026-12-01" class="text-sm sm:text-base font-medium text-zinc-800 tracking-wide">2026.12</time>
         <span class="inline-block bg-collegiate-purple text-white text-xs font-bold px-3.5 py-0.5 rounded-sm tracking-wider">特集</span>
       </div>
       <h1 class="text-lg sm:text-xl font-bold text-zinc-950 leading-snug tracking-tight mb-4">2026年度ブログリレー〜4年生の想い〜</h1>
@@ -168,16 +166,16 @@
       <article>
         <hr class="collegiate-rule mb-5" />
         <div class="flex items-center gap-3 mb-3">
-          <time id="detail-date" class="text-sm sm:text-base font-medium text-zinc-800 tracking-wide">2026.11.25</time>
+          <time id="detail-date" class="text-sm sm:text-base font-medium text-zinc-800 tracking-wide">2026.12.01</time>
           <span class="inline-block bg-collegiate-slateBadge text-white text-xs font-bold px-3.5 py-0.5 rounded-sm tracking-wider">引退ブログ</span>
         </div>
         <h2 id="detail-title" class="text-lg sm:text-xl font-bold text-zinc-950 leading-snug tracking-tight mb-4"></h2>
         <hr class="collegiate-rule mb-7" />
 
-        <div class="blog-prose clearfix">
-          <div id="detail-photo-wrapper" class="portrait-float">
+        <div class="blog-prose">
+          <div id="detail-photo-wrapper" class="portrait-wide">
             <div class="overflow-hidden rounded-sm border border-zinc-200 bg-zinc-100">
-              <img id="detail-photo" src="" alt="個人写真" class="w-full aspect-[3/4] object-cover object-center" />
+              <img id="detail-photo" src="" alt="個人写真" class="w-full aspect-[4/3] object-cover object-center" />
             </div>
           </div>
           <div id="detail-body"></div>
@@ -209,7 +207,7 @@
 
     function formatFullDate(dateStr) {
       const s = String(dateStr || "").trim();
-      if (!s) return "2026.11.25";
+      if (!s) return "2026.12.01";
       return s.includes("2026") ? s.replace(/\//g, ".") : `2026.${s.replace(/\//g, ".")}`;
     }
 
